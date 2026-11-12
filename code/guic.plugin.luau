@@ -1,0 +1,26 @@
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local toolbar = plugin:CreateToolbar("Undertale")
+local pluginButton = toolbar:CreateButton(
+	"UndertaleRBLX",
+	"A super-tool of Undertale on roblox.",
+	"rbxasset://textures/Icon_Stream_Off@2x.png",
+	"UndertaleRBLX"
+)
+local widget = plugin:CreateDockWidgetPluginGuiAsync("UndertaleRBLX", DockWidgetPluginGuiInfo.new())
+widget.Enabled = true
+if ReplicatedStorage:FindFirstChild("utpluginlink") == nil then
+	local link = Instance.new("ObjectValue")
+	link.Name = "utpluginlink"
+	link.Value = widget
+	link.Parent = ReplicatedStorage
+else
+	ReplicatedStorage:FindFirstChild("utpluginlink").Value = widget
+end
+
+pluginButton.Click:Connect(function()
+	widget:ClearAllChildren()
+	widget.Enabled = not widget.Enabled
+	if widget.Enabled then
+		require("./installtools")()
+	end
+end)

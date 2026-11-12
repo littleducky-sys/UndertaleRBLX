@@ -1,0 +1,15 @@
+{
+  "name": "testZone",
+  "servePort": 1030,
+  "tree": {
+    "$className": "DataModel",
+    "ReplicatedStorage": {
+      "super-tools": {
+        "$path": "../tools"
+      },
+      "code": {
+        "$path": "../code"
+      }
+    }
+  }
+}
