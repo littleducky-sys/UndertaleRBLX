@@ -14,7 +14,7 @@ return function()
 	end
 
 	local widget = ReplicatedStorage:WaitForChild("utpluginlink").Value
-    widget:ClearAllChildren()
+	widget:ClearAllChildren()
 	local frame = Instance.new("Frame")
 	frame.Size = UDim2.fromScale(1, 1)
 	frame.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
@@ -36,51 +36,51 @@ return function()
 	local uiListLayout = Instance.new("UIListLayout")
 	uiListLayout.Parent = scrollingFrame
 	if ReplicatedStorage:FindFirstChild("tools") == nil then
-	local installTools = Instance.new("TextButton")
-	installTools.Size = UDim2.fromScale(1, 0.2)
-	installTools.Text = "Install Tools"
-	installTools.TextScaled = true
-	installTools.Parent = scrollingFrame
-	installTools.Font = Enum.Font.Arcade
-	installTools.TextColor3 = Color3.fromRGB(255, 255, 255)
-	installTools.BackgroundTransparency = 1
-    installTools.MouseButton1Click:Connect(function()
-        require("./downloader")()
-    end)
-else
-	local updateTools = Instance.new("TextButton")
-	updateTools.Size = UDim2.fromScale(1, 0.2)
-	updateTools.Text = "Update Tools"
-	updateTools.TextScaled = true
-	updateTools.Parent = scrollingFrame
-	updateTools.Font = Enum.Font.Arcade
-	updateTools.TextColor3 = Color3.fromRGB(255, 255, 255)
-	updateTools.BackgroundTransparency = 1
-	updateTools.MouseButton1Click:Connect(function()
-		ReplicatedStorage:FindFirstChild("tools"):Destroy()
-		require("./downloader")()
-	end)
-	local openTools = Instance.new("TextButton")
-	openTools.Size = UDim2.fromScale(1, 0.2)
-	openTools.Text = "Open Tools"
-	openTools.TextScaled = true
-	openTools.Parent = scrollingFrame
-	openTools.Font = Enum.Font.Arcade
-	openTools.TextColor3 = Color3.fromRGB(255, 255, 255)
-	openTools.BackgroundTransparency = 1
-	openTools.MouseButton1Click:Connect(function()
-		require("./opentools")()
-	end)
-	local unmount = Instance.new("TextButton")
-	unmount.Size = UDim2.fromScale(1, 0.2)
-	unmount.Text = "unmount files [DONT USE UNLESS YOU KNOW WHAT YOUR DOING]"
-	unmount.TextScaled = true
-	unmount.Parent = scrollingFrame
-	unmount.Font = Enum.Font.Arcade
-	unmount.TextColor3 = Color3.fromRGB(255, 0, 0)
-	unmount.BackgroundTransparency = 1
-	unmount.MouseButton1Click:Connect(function()
-		ReplicatedStorage:FindFirstChild("utpluginmount").Value = ""
-	end)
-end
+		local installTools = Instance.new("TextButton")
+		installTools.Size = UDim2.fromScale(1, 0.2)
+		installTools.Text = "Install Tools"
+		installTools.TextScaled = true
+		installTools.Parent = scrollingFrame
+		installTools.Font = Enum.Font.Arcade
+		installTools.TextColor3 = Color3.fromRGB(255, 255, 255)
+		installTools.BackgroundTransparency = 1
+		installTools.MouseButton1Click:Connect(function()
+			require("./downloader")()
+		end)
+	else
+		local updateTools = Instance.new("TextButton")
+		updateTools.Size = UDim2.fromScale(1, 0.2)
+		updateTools.Text = "Update Tools"
+		updateTools.TextScaled = true
+		updateTools.Parent = scrollingFrame
+		updateTools.Font = Enum.Font.Arcade
+		updateTools.TextColor3 = Color3.fromRGB(255, 255, 255)
+		updateTools.BackgroundTransparency = 1
+		updateTools.MouseButton1Click:Connect(function()
+			ReplicatedStorage:FindFirstChild("tools"):Destroy()
+			require("./downloader")()
+		end)
+		local openTools = Instance.new("TextButton")
+		openTools.Size = UDim2.fromScale(1, 0.2)
+		openTools.Text = "Open Tools"
+		openTools.TextScaled = true
+		openTools.Parent = scrollingFrame
+		openTools.Font = Enum.Font.Arcade
+		openTools.TextColor3 = Color3.fromRGB(255, 255, 255)
+		openTools.BackgroundTransparency = 1
+		openTools.MouseButton1Click:Connect(function()
+			require("./opentools")()
+		end)
+		local unmount = Instance.new("TextButton")
+		unmount.Size = UDim2.fromScale(1, 0.2)
+		unmount.Text = "unmount files [DONT USE UNLESS YOU KNOW WHAT YOUR DOING]"
+		unmount.TextScaled = true
+		unmount.Parent = scrollingFrame
+		unmount.Font = Enum.Font.Arcade
+		unmount.TextColor3 = Color3.fromRGB(255, 0, 0)
+		unmount.BackgroundTransparency = 1
+		unmount.MouseButton1Click:Connect(function()
+			ReplicatedStorage:FindFirstChild("utpluginmount").Value = ""
+		end)
+	end
 end

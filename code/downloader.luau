@@ -8,7 +8,7 @@ local function toHex(rawString: string): string
 	end))
 end
 local function fetchGitHubFolder(path, parentInstance)
-    path = path or pluginSettings.requestedFolder or ""
+	path = path or pluginSettings.requestedFolder or ""
 	local url = string.format("https://api.github.com/repos%s/contents/%s", pluginSettings.repo, path)
 	local success, response = pcall(function()
 		return HttpService:GetAsync(url)
@@ -36,11 +36,18 @@ local function fetchGitHubFolder(path, parentInstance)
 
 			if fileSuccess then
 				print("Downloaded:", item.path)
-				local scriptFile = Instance.new("ModuleScript")
-                scriptFile.Name = item.name:gsub("%.luau$", ""):gsub("%.client$", ""):gsub("%.server$", "")
+				local scriptFile
+				if string.find(item.name, "client") then
+					scriptFile = Instance.new("LocalScript")
+				elseif string.find(item.name, "server") then
+					scriptFile = Instance.new("Script")
+				else
+					scriptFile = Instance.new("ModuleScript")
+				end
+				scriptFile.Name = item.name:gsub("%.luau$", ""):gsub("%.client$", ""):gsub("%.server$", "")
 				local hash = EncodingService:ComputeStringHash(fileContent, Enum.HashAlgorithm.Sha256)
-                scriptFile.Source = `-- Script auto created by UndertaleRBLX. sha256: {toHex(hash)}  \n` .. fileContent
-                scriptFile.Parent = parentInstance
+				scriptFile.Source = `-- Script auto created by UndertaleRBLX. sha256: {toHex(hash)}  \n` .. fileContent
+				scriptFile.Parent = parentInstance
 			else
 				warn("Failed to download file:", item.path, fileContent)
 			end
