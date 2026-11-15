@@ -44,6 +44,6 @@ return function()
 	textButton.TextColor3 = Color3.fromRGB(255, 255, 255)
 	textButton.BackgroundTransparency = 1
     textButton.MouseButton1Click:Connect(function()
-        require("./downloader")
+        require("./downloader")()
     end)
 end

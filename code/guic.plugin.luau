@@ -21,6 +21,8 @@ pluginButton.Click:Connect(function()
 	widget:ClearAllChildren()
 	widget.Enabled = not widget.Enabled
 	if widget.Enabled then
-		require("./installtools")()
+		if ReplicatedStorage:FindFirstChild("tools") == nil then
+			require("./installtools")()
+		end
 	end
 end)
