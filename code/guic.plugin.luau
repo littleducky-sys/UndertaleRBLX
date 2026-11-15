@@ -7,7 +7,14 @@ local pluginButton = toolbar:CreateButton(
 	"UndertaleRBLX"
 )
 local widget = plugin:CreateDockWidgetPluginGuiAsync("UndertaleRBLX", DockWidgetPluginGuiInfo.new())
+
 widget.Enabled = true
+if ReplicatedStorage:FindFirstChild("utpluginmount") == nil then
+	local mount = Instance.new("StringValue")
+	mount.Name = "utpluginmount"
+	mount.Value = ""
+	mount.Parent = ReplicatedStorage
+end
 if ReplicatedStorage:FindFirstChild("utpluginlink") == nil then
 	local link = Instance.new("ObjectValue")
 	link.Name = "utpluginlink"
@@ -21,8 +28,6 @@ pluginButton.Click:Connect(function()
 	widget:ClearAllChildren()
 	widget.Enabled = not widget.Enabled
 	if widget.Enabled then
-		if ReplicatedStorage:FindFirstChild("tools") == nil then
-			require("./installtools")()
-		end
+		require("./installtools")()
 	end
 end)

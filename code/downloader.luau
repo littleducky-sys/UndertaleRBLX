@@ -37,7 +37,7 @@ local function fetchGitHubFolder(path, parentInstance)
 			if fileSuccess then
 				print("Downloaded:", item.path)
 				local scriptFile = Instance.new("ModuleScript")
-                scriptFile.Name = item.name:gsub("%.luau$", "")
+                scriptFile.Name = item.name:gsub("%.luau$", ""):gsub("%.client$", ""):gsub("%.server$", "")
 				local hash = EncodingService:ComputeStringHash(fileContent, Enum.HashAlgorithm.Sha256)
                 scriptFile.Source = `-- Script auto created by UndertaleRBLX. sha256: {toHex(hash)}  \n` .. fileContent
                 scriptFile.Parent = parentInstance
