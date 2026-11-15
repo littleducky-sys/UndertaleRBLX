@@ -12,7 +12,7 @@ Create Undertale Roblox Games.
 
 Go to Releases > then pick the newest release (release order works like 1.01-1.02-1.03) and click on the .rbxl file and it should start downloading.
 
-Once you added it to your Plugins folder, read [AFTERINSTALL](/AFTERINSTALL.md).
+To build the plugin please read [BUILD](/BUILD.md).
 
 ## Questions | Answers
 
