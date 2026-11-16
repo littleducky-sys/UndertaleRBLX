@@ -1,4 +1,51 @@
 {
-  "name": "game",
-  "className": "DataModel"
+  "name": "UndertaleRBLX",
+  "className": "Folder",
+  "filePaths": [
+    "default.project.json"
+  ],
+  "children": [
+    {
+      "name": "build",
+      "className": "ModuleScript",
+      "filePaths": [
+        "code/build.luau"
+      ]
+    },
+    {
+      "name": "downloader",
+      "className": "ModuleScript",
+      "filePaths": [
+        "code/downloader.luau"
+      ]
+    },
+    {
+      "name": "guic",
+      "className": "Script",
+      "filePaths": [
+        "code/guic.plugin.luau"
+      ]
+    },
+    {
+      "name": "installtools",
+      "className": "ModuleScript",
+      "filePaths": [
+        "code/installtools.luau"
+      ]
+    },
+    {
+      "name": "opentools",
+      "className": "ModuleScript",
+      "filePaths": [
+        "code/opentools.luau"
+      ]
+    },
+    {
+      "name": "settings",
+      "className": "ModuleScript",
+      "filePaths": [
+        "code/settings.luau"
+      ]
+    }
+  ]
 }

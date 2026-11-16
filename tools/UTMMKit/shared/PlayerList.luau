@@ -1,4 +1,5 @@
 local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 return function()
 	local gui = Players.LocalPlayer.PlayerGui:FindFirstChild("Client")
@@ -10,7 +11,7 @@ return function()
 	local uiList = Instance.new("UIListLayout")
 	uiList.Parent = topFrame
 	topFrame.Size = UDim2.fromScale(0.15, 0.2)
-
+    local globalFunctions = require(ReplicatedStorage:WaitForChild("code-shared"))
 	local function addPlayerToList(player)
 		local frame = Instance.new("Frame")
 		frame.Parent = topFrame
@@ -18,13 +19,9 @@ return function()
 		frame.Size = UDim2.fromScale(1, 0.25)
 		frame.Position = UDim2.fromScale(0, 0)
 		frame.BackgroundTransparency = 1
-		local textButton = Instance.new("TextButton")
+		local textButton = globalFunctions.createNewLabel("TextButton", frame)
 		textButton.Text = player.Name
-		textButton.BackgroundTransparency = 1
-		textButton.TextColor3 = Color3.new(1, 1, 1)
-		textButton.TextScaled = true
 		textButton.Size = UDim2.fromScale(1, 1)
-		textButton.Font = Enum.Font.Arcade
 		textButton.Parent = frame
 		local UIStroke = Instance.new("UIStroke")
 		UIStroke.Thickness = 5
@@ -42,8 +39,9 @@ return function()
 			local UIStroke2 = Instance.new("UIStroke")
 			UIStroke2.Thickness = 5
 			UIStroke2.Parent = playerFrame
-            local textLabel = Instance.new("TextLabel")
-            
+            local textLabel = globalFunctions.createNewLabel("TextLabel", playerFrame)
+            textLabel.Size = UDim2.fromScale(1, 0.2)
+            textLabel.Text = player.Name
 		end)
 	end
 
