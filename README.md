@@ -22,7 +22,7 @@ This tool is open source and fully free to use.
 About tools like UTMM Kit and 2D Battles:
 
 This tool's version of UTMM Kit is fully custom made, and all other tools in this super-tool is.
-However due to this fact, you may notice sight changes from the UTMM Kit by Nikolander and the UTMM Kit in this super-tool, however we are trying our best to close that gap without copying code.
+However due to this fact, you may notice sight changes from the UTMM Kit by Nikolander and the UTMM Kit in this super-tool, however we are trying our best to close that gap without copying code while adding more features.
 
 About tools like dataServiceTyped and other packages:
 

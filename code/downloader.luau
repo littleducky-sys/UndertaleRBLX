@@ -8,7 +8,7 @@ local function toHex(rawString: string): string
 	end))
 end
 local function fetchGitHubFolder(path, parentInstance)
-	path = path or pluginSettings.requestedFolder or ""
+	path = path or ""
 	local url = string.format("https://api.github.com/repos%s/contents/%s", pluginSettings.repo, path)
 	local success, response = pcall(function()
 		return HttpService:GetAsync(url)
@@ -61,10 +61,10 @@ local function fetchGitHubFolder(path, parentInstance)
 	end
 end
 
-return function()
+return function(pathName: string)
 	local rootFolder = Instance.new("Folder")
-	rootFolder.Name = pluginSettings.requestedFolder
+	rootFolder.Name = pathName
 	rootFolder.Parent = ReplicatedStorage
 
-	fetchGitHubFolder(pluginSettings.requestedFolder, rootFolder)
+	fetchGitHubFolder(pathName, rootFolder)
 end

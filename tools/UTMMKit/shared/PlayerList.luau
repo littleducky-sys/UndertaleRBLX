@@ -42,6 +42,8 @@ return function()
 			local UIStroke2 = Instance.new("UIStroke")
 			UIStroke2.Thickness = 5
 			UIStroke2.Parent = playerFrame
+            local textLabel = Instance.new("TextLabel")
+            
 		end)
 	end
 
