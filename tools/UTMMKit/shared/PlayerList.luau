@@ -18,7 +18,7 @@ return function()
 		local frame = Instance.new("Frame")
 		frame.Parent = topFrame
 		frame.Name = player.Name
-        frame.Size = UDim2.fromScale(1, 1)
+        frame.Size = UDim2.fromScale(1, 0.15)
 		frame.Position = UDim2.fromScale(0, 0)
 		frame.BackgroundTransparency = 1
 		local textLabel = Instance.new("TextLabel")
