@@ -1,4 +1,7 @@
-local ReplicatedStorage = game:GetService("ReplicatedStorage")
-local Shared = ReplicatedStorage:WaitForChild("shared")
+local player = game.Players.LocalPlayer
+local PlayerGui = player.PlayerGui
 
-require(Shared.PlayerList)()
+local client = Instance.new("ScreenGui")
+client.Parent = PlayerGui
+client.ScreenInsets = Enum.ScreenInsets.DeviceSafeInsets
+client.Name = "Client"
