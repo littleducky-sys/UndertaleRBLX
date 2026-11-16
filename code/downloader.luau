@@ -1,12 +1,6 @@
-local EncodingService = game:GetService("EncodingService")
 local HttpService = game:GetService("HttpService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local pluginSettings = require("./settings")
-local function toHex(rawString: string): string
-	return (string.gsub(rawString, ".", function(char)
-		return string.format("%02x", string.byte(char))
-	end))
-end
 local function fetchGitHubFolder(path, parentInstance)
 	path = path or ""
 	local url = string.format("https://api.github.com/repos%s/contents/%s", pluginSettings.repo, path)
@@ -45,8 +39,7 @@ local function fetchGitHubFolder(path, parentInstance)
 					scriptFile = Instance.new("ModuleScript")
 				end
 				scriptFile.Name = item.name:gsub("%.luau$", ""):gsub("%.client$", ""):gsub("%.server$", "")
-				local hash = EncodingService:ComputeStringHash(fileContent, Enum.HashAlgorithm.Sha256)
-				scriptFile.Source = `-- Script auto created by UndertaleRBLX. sha256: {toHex(hash)}  \n` .. fileContent
+				scriptFile.Source = `-- Script auto created by UndertaleRBLX. sha: {item.sha}  \n` .. fileContent
 				scriptFile.Parent = parentInstance
 			else
 				warn("Failed to download file:", item.path, fileContent)
