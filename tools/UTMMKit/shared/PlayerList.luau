@@ -1,4 +1,5 @@
 local Players = game:GetService("Players")
+
 return function()
 	local gui = Players.LocalPlayer.PlayerGui:FindFirstChild("Client")
 	local topFrame = Instance.new("Frame")
@@ -9,7 +10,8 @@ return function()
 	local uiList = Instance.new("UIListLayout")
 	uiList.Parent = topFrame
 	topFrame.Size = UDim2.fromScale(0.15, 0.2)
-	for _, player in Players:GetPlayers() do
+
+	local function addPlayerToList(player)
 		local frame = Instance.new("Frame")
 		frame.Parent = topFrame
 		frame.Name = player.Name
@@ -28,4 +30,16 @@ return function()
 		UIStroke.Thickness = 5
 		UIStroke.Parent = frame
 	end
+
+	for _, player in Players:GetPlayers() do
+		addPlayerToList(player)
+	end
+
+	Players.PlayerRemoving:Connect(function(plr)
+		topFrame[plr.Name]:Destroy()
+	end)
+
+	Players.PlayerAdded:Connect(function(plr)
+		addPlayerToList(plr)
+	end)
 end
