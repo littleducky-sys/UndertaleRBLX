@@ -46,6 +46,8 @@ return function()
 		installTools.BackgroundTransparency = 1
 		installTools.MouseButton1Click:Connect(function()
 			require("./downloader")("tools")
+			require("./downloader")("custom-tools")
+			require("./downloader")("code-shared")
 		end)
 	else
 		local updateTools = Instance.new("TextButton")

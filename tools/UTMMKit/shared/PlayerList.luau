@@ -11,7 +11,7 @@ return function()
 	local uiList = Instance.new("UIListLayout")
 	uiList.Parent = topFrame
 	topFrame.Size = UDim2.fromScale(0.15, 0.2)
-    local globalFunctions = require(ReplicatedStorage:WaitForChild("code-shared"))
+    local globalFunctions = require(ReplicatedStorage:WaitForChild("code-shared"):WaitForChild("globalFunctions"))
 	local function addPlayerToList(player)
 		local frame = Instance.new("Frame")
 		frame.Parent = topFrame
