@@ -9,8 +9,6 @@ return function()
 	topFrame.BackgroundTransparency = 1
 	local uiList = Instance.new("UIListLayout")
 	uiList.Parent = topFrame
-	local UIStroke = Instance.new("UIStroke")
-	UIStroke.Thickness = 5
 	for _ = 1, playerCount do
 		topFrame.Size = UDim2.fromScale(0.15, 0.2 + 0.05)
 	end
@@ -18,16 +16,19 @@ return function()
 		local frame = Instance.new("Frame")
 		frame.Parent = topFrame
 		frame.Name = player.Name
-        frame.Size = UDim2.fromScale(1, 0.15)
+		frame.Size = UDim2.fromScale(1, 0.25)
 		frame.Position = UDim2.fromScale(0, 0)
 		frame.BackgroundTransparency = 1
 		local textLabel = Instance.new("TextLabel")
 		textLabel.Text = player.Name
-        textLabel.BackgroundTransparency = 1
-        textLabel.TextColor3 = Color3.new(1,1,1)
-        textLabel.TextScaled = true
-        textLabel.Size = UDim2.fromScale(1, 1)
-        textLabel.Font = Enum.Font.Arcade
-        textLabel.Parent = frame
+		textLabel.BackgroundTransparency = 1
+		textLabel.TextColor3 = Color3.new(1, 1, 1)
+		textLabel.TextScaled = true
+		textLabel.Size = UDim2.fromScale(1, 1)
+		textLabel.Font = Enum.Font.Arcade
+		textLabel.Parent = frame
+		local UIStroke = Instance.new("UIStroke")
+		UIStroke.Thickness = 5
+		UIStroke.Parent = frame
 	end
 end
