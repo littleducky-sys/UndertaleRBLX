@@ -1,4 +1,4 @@
-local StarterPlayer = game:GetService("StarterPlayer")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local player = game.Players.LocalPlayer
 local PlayerGui = player.PlayerGui
 
@@ -7,4 +7,4 @@ client.Parent = PlayerGui
 client.ScreenInsets = Enum.ScreenInsets.DeviceSafeInsets
 client.Name = "Client"
 
-require(StarterPlayer.StarterPlayerScripts.PlayerList)()
+require(ReplicatedStorage.PlayerList)()
