@@ -22,7 +22,6 @@ local function fetchGitHubFolder(path, parentInstance)
 	end
 
 	for _, item in ipairs(items) do
-		print(item)
 		if item.type == "file" and item.download_url then
 			local fileSuccess, fileContent = pcall(function()
 				return HttpService:GetAsync(item.download_url)
@@ -31,22 +30,21 @@ local function fetchGitHubFolder(path, parentInstance)
 			if fileSuccess then
 				print("Downloaded:", item.path)
 				local scriptFile
-				if string.find(item.name, ".d") or string.find(item.name, ".ts") then
-					warn(item.name .. " is not supported by roblox.")
-					continue
-				end
 
-				if item.name == "LICENSE" or string.find(item.name, ".md") then
+				if item.name == "LICENSE" or string.find(item.name, "%.md$") then
 					print("License/Readme file found logging file contents: \n"..fileContent)
 					continue
 				end
 
-				if string.find(item.name, "client") then
+				if string.find(item.name, "%.client.luau$") then
 					scriptFile = Instance.new("LocalScript")
-				elseif string.find(item.name, "server") then
+				elseif string.find(item.name, "%.server.luau$") then
 					scriptFile = Instance.new("Script")
-				else
+				elseif string.find(item.name, "%.luau$") or string.find(item.name, "%.lua$") then
 					scriptFile = Instance.new("ModuleScript")
+				else
+					warn(item.name .. " is not supported by roblox.")
+					continue
 				end
 				scriptFile.Name = item.name:gsub("%.luau$", ""):gsub("%.client$", ""):gsub("%.server$", ""):gsub("%.lua$", "")
 				scriptFile.Source = `-- Script auto created by UndertaleRBLX. sha: {item.sha}  \n` .. fileContent
