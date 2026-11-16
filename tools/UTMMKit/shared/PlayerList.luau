@@ -30,9 +30,12 @@ return function()
 		UIStroke.Thickness = 5
 		UIStroke.Parent = frame
 		textButton.MouseButton1Click:Connect(function()
+            if gui:FindFirstChild("Player") ~= nil then
+                gui:FindFirstChild("Player"):Destroy()
+            end
 			local playerFrame = Instance.new("Frame")
-			playerFrame.Parent = topFrame
-			playerFrame.Name = player.Name
+			playerFrame.Parent = gui
+			playerFrame.Name = "Player"
 			playerFrame.Size = UDim2.fromScale(0.4, 0.5)
 			playerFrame.Position = UDim2.fromScale(0.3, 0.25)
 			playerFrame.BackgroundTransparency = 1
