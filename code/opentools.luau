@@ -38,7 +38,8 @@ return function()
 			installTools.BackgroundTransparency = 1
 			installTools.MouseButton1Click:Connect(function()
 				ReplicatedStorage:FindFirstChild("utpluginmount").Value = tool.Name
-				
+				require("./build")()
+				widget.Enabled = false
 			end)
 		end
 	end
