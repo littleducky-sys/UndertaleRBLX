@@ -42,6 +42,13 @@ return function()
             local textLabel = globalFunctions.createNewLabel("TextLabel", playerFrame)
             textLabel.Size = UDim2.fromScale(1, 0.2)
             textLabel.Text = player.Name
+            local closeButton: TextButton = globalFunctions.createNewLabel("TextButton", playerFrame)
+            closeButton.Text = "Close"
+            closeButton.Size = UDim2.fromScale(1, 0.2)
+            closeButton.Position = UDim2.fromScale(0, 0.8)
+            closeButton.MouseButton1Click:Connect(function()
+                playerFrame.Visible = false
+            end)
 		end)
 	end
 
