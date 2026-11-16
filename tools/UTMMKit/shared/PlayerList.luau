@@ -1,7 +1,6 @@
 local Players = game:GetService("Players")
 return function()
 	local gui = Players.LocalPlayer.PlayerGui:FindFirstChild("Client")
-	local playerCount = #Players:GetPlayers()
 	local topFrame = Instance.new("Frame")
 	topFrame.Parent = gui
 	topFrame.Name = "PlayerList"
@@ -9,9 +8,7 @@ return function()
 	topFrame.BackgroundTransparency = 1
 	local uiList = Instance.new("UIListLayout")
 	uiList.Parent = topFrame
-	for _ = 1, playerCount do
-		topFrame.Size = UDim2.fromScale(0.15, 0.2 + 0.05)
-	end
+	topFrame.Size = UDim2.fromScale(0.15, 0.2)
 	for _, player in Players:GetPlayers() do
 		local frame = Instance.new("Frame")
 		frame.Parent = topFrame
