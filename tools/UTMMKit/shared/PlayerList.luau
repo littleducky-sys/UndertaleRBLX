@@ -18,6 +18,7 @@ return function()
 		local frame = Instance.new("Frame")
 		frame.Parent = topFrame
 		frame.Name = player.Name
+        frame.Size = UDim2.fromScale(1, 1)
 		frame.Position = UDim2.fromScale(0, 0)
 		frame.BackgroundTransparency = 1
 		local textLabel = Instance.new("TextLabel")
@@ -25,6 +26,7 @@ return function()
         textLabel.BackgroundTransparency = 1
         textLabel.TextColor3 = Color3.new(1,1,1)
         textLabel.TextScaled = true
+        textLabel.Size = UDim2.fromScale(1, 1)
         textLabel.Font = Enum.Font.Arcade
         textLabel.Parent = frame
 	end
