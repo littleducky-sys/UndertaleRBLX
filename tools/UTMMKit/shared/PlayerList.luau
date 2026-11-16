@@ -18,17 +18,28 @@ return function()
 		frame.Size = UDim2.fromScale(1, 0.25)
 		frame.Position = UDim2.fromScale(0, 0)
 		frame.BackgroundTransparency = 1
-		local textLabel = Instance.new("TextLabel")
-		textLabel.Text = player.Name
-		textLabel.BackgroundTransparency = 1
-		textLabel.TextColor3 = Color3.new(1, 1, 1)
-		textLabel.TextScaled = true
-		textLabel.Size = UDim2.fromScale(1, 1)
-		textLabel.Font = Enum.Font.Arcade
-		textLabel.Parent = frame
+		local textButton = Instance.new("TextButton")
+		textButton.Text = player.Name
+		textButton.BackgroundTransparency = 1
+		textButton.TextColor3 = Color3.new(1, 1, 1)
+		textButton.TextScaled = true
+		textButton.Size = UDim2.fromScale(1, 1)
+		textButton.Font = Enum.Font.Arcade
+		textButton.Parent = frame
 		local UIStroke = Instance.new("UIStroke")
 		UIStroke.Thickness = 5
 		UIStroke.Parent = frame
+		textButton.MouseButton1Click:Connect(function()
+			local playerFrame = Instance.new("Frame")
+			playerFrame.Parent = topFrame
+			playerFrame.Name = player.Name
+			playerFrame.Size = UDim2.fromScale(0.4, 0.5)
+			playerFrame.Position = UDim2.fromScale(0.3, 0.25)
+			playerFrame.BackgroundTransparency = 1
+			local UIStroke2 = Instance.new("UIStroke")
+			UIStroke2.Thickness = 5
+			UIStroke2.Parent = playerFrame
+		end)
 	end
 
 	for _, player in Players:GetPlayers() do
