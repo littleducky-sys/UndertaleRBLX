@@ -1,6 +1,8 @@
 local DataStoreService = game:GetService("DataStoreService")
 local HttpService = game:GetService("HttpService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local fetchNewestCommit = require("./fetchNewestCommit")
+
 return function()
 	assert(HttpService.HttpEnabled, "Turn on HTTP Requests in your Game Settings.")
 
@@ -45,10 +47,16 @@ return function()
 		installTools.TextColor3 = Color3.fromRGB(255, 255, 255)
 		installTools.BackgroundTransparency = 1
 		installTools.MouseButton1Click:Connect(function()
+			if fetchNewestCommit() == nil then
+				warn("Error Code -i1, see ERRORS.md in github repo.")
+				return
+			end
 			require("./downloader")("tools")
 			require("./downloader")("custom-tools")
 			require("./downloader")("code-shared")
 			require("./downloader")("packages")
+			require("./opentools")()
+			ReplicatedStorage:FindFirstChild("utcommithash").Value = fetchNewestCommit().sha
 		end)
 	else
 		local updateTools = Instance.new("TextButton")
@@ -60,14 +68,24 @@ return function()
 		updateTools.TextColor3 = Color3.fromRGB(255, 255, 255)
 		updateTools.BackgroundTransparency = 1
 		updateTools.MouseButton1Click:Connect(function()
-			ReplicatedStorage:FindFirstChild("tools"):Destroy()
-			ReplicatedStorage:FindFirstChild("custom-tools"):Destroy()
-			ReplicatedStorage:FindFirstChild("code-shared"):Destroy()
-			ReplicatedStorage:FindFirstChild("packages"):Destroy()
-			require("./downloader")("tools")
-			require("./downloader")("custom-tools")
-			require("./downloader")("code-shared")
-			require("./downloader")("packages")
+			if fetchNewestCommit() == nil then
+				warn("Error Code -i1, see ERRORS.md in github repo.")
+				return
+			end
+			if fetchNewestCommit().sha ~= ReplicatedStorage:FindFirstChild("utcommithash").Value then
+				ReplicatedStorage:FindFirstChild("tools"):Destroy()
+				ReplicatedStorage:FindFirstChild("custom-tools"):Destroy()
+				ReplicatedStorage:FindFirstChild("code-shared"):Destroy()
+				ReplicatedStorage:FindFirstChild("packages"):Destroy()
+				require("./downloader")("tools")
+				require("./downloader")("custom-tools")
+				require("./downloader")("code-shared")
+				require("./downloader")("packages")
+				updateTools.Text = "Updated Tools to " .. tostring(fetchNewestCommit().sha) .. " version."
+			else
+				updateTools.Text = "Your tools are already updated to the newest version."
+				return
+			end
 		end)
 		local openTools = Instance.new("TextButton")
 		openTools.Size = UDim2.fromScale(1, 0.2)

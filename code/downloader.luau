@@ -3,7 +3,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local pluginSettings = require("./settings")
 local function fetchGitHubFolder(path, parentInstance)
 	path = path or ""
-	local url = string.format("https://api.github.com/repos%s/contents/%s", pluginSettings.repo, path)
+	local url = `https://api.github.com/repos{pluginSettings.repo}/contents/{path}`
 	local success, response = pcall(function()
 		return HttpService:GetAsync(url)
 	end)
