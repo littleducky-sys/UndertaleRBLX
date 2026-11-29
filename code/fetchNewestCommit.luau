@@ -6,7 +6,6 @@ return function()
 
 	local headers = {
 		["Accept"] = "application/vnd.github+json",
-		["User-Agent"] = script.Name,
 	}
 
 	local success, response = pcall(function()
@@ -27,7 +26,6 @@ return function()
 			url = data.html_url,
 		}
 	else
-		warn("Failed to fetch latest commit:", response and response.StatusCode, response and response.StatusMessage)
-		return nil
+		return
 	end
 end

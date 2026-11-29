@@ -1,4 +1,4 @@
-local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local ServerStorage = game:GetService("ServerStorage")
 local toolbar = plugin:CreateToolbar("Undertale")
 local pluginButton = toolbar:CreateButton(
 	"UndertaleRBLX",
@@ -14,26 +14,24 @@ pluginButton.Click:Connect(function()
 	widget:ClearAllChildren()
 	widget.Enabled = not widget.Enabled
 	if widget.Enabled then
-		if ReplicatedStorage:FindFirstChild("utpluginmount") == nil then
-			local mount = Instance.new("StringValue")
-			mount.Name = "utpluginmount"
-			mount.Value = ""
-			mount.Parent = ReplicatedStorage
-		end
-		if ReplicatedStorage:FindFirstChild("utpluginlink") == nil then
-			local link = Instance.new("ObjectValue")
-			link.Name = "utpluginlink"
-			link.Value = widget
-			link.Parent = ReplicatedStorage
+		local folder
+		if ServerStorage:FindFirstChild("UndertaleRBLX") == nil then
+			folder = Instance.new("Folder")
+			folder.Name = "UndertaleRBLX"
+			folder.Parent = ServerStorage
 		else
-			ReplicatedStorage:FindFirstChild("utpluginlink").Value = widget
+			folder = ServerStorage:FindFirstChild("UndertaleRBLX")
 		end
-		if ReplicatedStorage:FindFirstChild("utcommithash") == nil then
-			local commithash = Instance.new("StringValue")
-			commithash.Name = "utcommithash"
-			commithash.Value = ""
-			commithash.Parent = ReplicatedStorage
+		folder:SetAttribute("mount", folder:GetAttribute("mount") or "")
+		if folder:FindFirstChild("pluginlink") == nil then
+			local link = Instance.new("ObjectValue")
+			link.Name = "pluginlink"
+			link.Value = widget
+			link.Parent = folder
+		else
+			folder:FindFirstChild("pluginlink").Value = widget
 		end
+		folder:SetAttribute("commithash", folder:GetAttribute("commithash") or "")
 		require("./installtools")()
 	end
 end)

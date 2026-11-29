@@ -16,20 +16,14 @@ To build the plugin please read [BUILD](/BUILD.md).
 
 **Is this tool free to use?**
 
-This tool is open source and fully free to use.
+This tool is open source and free to use.
 
-**Are all tools created in this super-tool actually created without taking from people like Nikolander?**
-
-About tools like UTMM Kit and 2D Battles:
+**Are the tools created in this super-tool actually custom made?**
 
 This tool's version of UTMM Kit is fully custom made, and all other tools in this super-tool is.
 However due to this fact, you may notice sight changes from the UTMM Kit by Nikolander and the UTMM Kit in this super-tool, however we are trying our best to close that gap without copying code while adding more features.
 
-About tools like dataServiceTyped and other packages:
-
-These packages are how the super-tool actually works, the full list is in [CREDITS](/CREDITS.md).
-
-**I am having a bug with with super-tool.**
+**I am having a bug with the super-tool.**
 
 Simply report the bug with enough context to the Issues, and we will help you.
 

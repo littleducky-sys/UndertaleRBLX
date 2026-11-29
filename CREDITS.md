@@ -12,11 +12,8 @@ Profilestore by loleris:
 [LICENSE](/packages/profilestore/LICENSE)
 [README](/packages/profilestore/README.md)
 
-Signal by stravant:
-[LICENSE](https://en.wikipedia.org/wiki/MIT_License)
-
-Knit-Signal by sleitnick:
-[LICENSE](https://en.wikipedia.org/wiki/MIT_License)
+Signal by sleitnick:
+[LICENSE](/packages/Signal/LICENSE)
 
 ---
 

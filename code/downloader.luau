@@ -1,5 +1,5 @@
 local HttpService = game:GetService("HttpService")
-local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local ServerStorage = game:GetService("ServerStorage")
 local pluginSettings = require("./settings")
 local function fetchGitHubFolder(path, parentInstance)
 	path = path or ""
@@ -65,7 +65,7 @@ end
 return function(pathName: string)
 	local rootFolder = Instance.new("Folder")
 	rootFolder.Name = pathName
-	rootFolder.Parent = ReplicatedStorage
+	rootFolder.Parent = ServerStorage:FindFirstChild("UndertaleRBLX")
 
 	fetchGitHubFolder(pathName, rootFolder)
 end

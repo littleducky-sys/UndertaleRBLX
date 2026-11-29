@@ -1,6 +1,6 @@
 local DataStoreService = game:GetService("DataStoreService")
 local HttpService = game:GetService("HttpService")
-local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local ServerStorage = game:GetService("ServerStorage")
 local fetchNewestCommit = require("./fetchNewestCommit")
 
 return function()
@@ -14,8 +14,8 @@ return function()
 		warn("Turn on API Access in your Game Settings.")
 		return
 	end
-
-	local widget = ReplicatedStorage:WaitForChild("utpluginlink").Value
+	local undertaleRBLXF = ServerStorage:FindFirstChild("UndertaleRBLX")
+	local widget = undertaleRBLXF:WaitForChild("pluginlink").Value
 	widget:ClearAllChildren()
 	local frame = Instance.new("Frame")
 	frame.Size = UDim2.fromScale(1, 1)
@@ -37,7 +37,7 @@ return function()
 	scrollingFrame.Parent = frame
 	local uiListLayout = Instance.new("UIListLayout")
 	uiListLayout.Parent = scrollingFrame
-	if ReplicatedStorage:FindFirstChild("tools") == nil then
+	if undertaleRBLXF:FindFirstChild("tools") == nil then
 		local installTools = Instance.new("TextButton")
 		installTools.Size = UDim2.fromScale(1, 0.2)
 		installTools.Text = "Install Tools"
@@ -56,7 +56,7 @@ return function()
 			require("./downloader")("code-shared")
 			require("./downloader")("packages")
 			require("./opentools")()
-			ReplicatedStorage:FindFirstChild("utcommithash").Value = fetchNewestCommit().sha
+			undertaleRBLXF:SetAttribute("commithash", fetchNewestCommit().sha)
 		end)
 	else
 		local updateTools = Instance.new("TextButton")
@@ -72,15 +72,16 @@ return function()
 				warn("Error Code -i1, see ERRORS.md in github repo.")
 				return
 			end
-			if fetchNewestCommit().sha ~= ReplicatedStorage:FindFirstChild("utcommithash").Value then
-				ReplicatedStorage:FindFirstChild("tools"):Destroy()
-				ReplicatedStorage:FindFirstChild("custom-tools"):Destroy()
-				ReplicatedStorage:FindFirstChild("code-shared"):Destroy()
-				ReplicatedStorage:FindFirstChild("packages"):Destroy()
+			if fetchNewestCommit().sha ~= undertaleRBLXF:GetAttribute("commithash") then
+				undertaleRBLXF:FindFirstChild("tools"):Destroy()
+				undertaleRBLXF:FindFirstChild("custom-tools"):Destroy()
+				undertaleRBLXF:FindFirstChild("code-shared"):Destroy()
+				undertaleRBLXF:FindFirstChild("packages"):Destroy()
 				require("./downloader")("tools")
 				require("./downloader")("custom-tools")
 				require("./downloader")("code-shared")
 				require("./downloader")("packages")
+				undertaleRBLXF:SetAttribute("commithash", fetchNewestCommit().sha)
 				updateTools.Text = "Updated Tools to " .. tostring(fetchNewestCommit().sha) .. " version."
 			else
 				updateTools.Text = "Your tools are already updated to the newest version."
@@ -107,7 +108,7 @@ return function()
 		unmount.TextColor3 = Color3.fromRGB(255, 0, 0)
 		unmount.BackgroundTransparency = 1
 		unmount.MouseButton1Click:Connect(function()
-			ReplicatedStorage:FindFirstChild("utpluginmount").Value = ""
+			undertaleRBLXF:SetAttribute("mount", "")
 		end)
 	end
 end

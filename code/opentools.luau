@@ -1,10 +1,11 @@
-local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local ServerStorage = game:GetService("ServerStorage")
 return function()
-	if ReplicatedStorage:FindFirstChild("utpluginmount").Value ~= "" then
+	local undertaleRBLXF = ServerStorage:FindFirstChild("UndertaleRBLX")
+	if undertaleRBLXF:GetAttribute("mount") ~= "" then
 		warn("Error Code -o1, see ERRORS.md in github repo.")
 		return
 	end
-	local widget = ReplicatedStorage:WaitForChild("utpluginlink").Value
+	local widget = undertaleRBLXF:WaitForChild("pluginlink").Value
 	widget:ClearAllChildren()
 	local frame = Instance.new("Frame")
 	frame.Size = UDim2.fromScale(1, 1)
@@ -26,7 +27,7 @@ return function()
 	scrollingFrame.Parent = frame
 	local uiListLayout = Instance.new("UIListLayout")
 	uiListLayout.Parent = scrollingFrame
-	for _, tool in ReplicatedStorage:WaitForChild("tools"):GetChildren() do
+	for _, tool in undertaleRBLXF:WaitForChild("tools"):GetChildren() do
 		if tool:IsA("Folder") then
 			local installTools = Instance.new("TextButton")
 			installTools.Size = UDim2.fromScale(1, 0.2)
@@ -37,7 +38,7 @@ return function()
 			installTools.TextColor3 = Color3.fromRGB(255, 255, 255)
 			installTools.BackgroundTransparency = 1
 			installTools.MouseButton1Click:Connect(function()
-				ReplicatedStorage:FindFirstChild("utpluginmount").Value = tool.Name
+				undertaleRBLXF:SetAttribute("mount", tool.Name)
 				require("./build")()
 				widget.Enabled = false
 			end)
