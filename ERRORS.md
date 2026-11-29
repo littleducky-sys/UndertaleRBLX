@@ -1,4 +1,4 @@
-# UndertaleRBLX | Credits
+# UndertaleRBLX | Common Errors
 
 This is a list of error codes you may see while using the plugin.
 
