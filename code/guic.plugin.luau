@@ -8,8 +8,6 @@ local pluginButton = toolbar:CreateButton(
 )
 local widget = plugin:CreateDockWidgetPluginGuiAsync("UndertaleRBLX", DockWidgetPluginGuiInfo.new())
 
-widget.Enabled = true
-
 pluginButton.Click:Connect(function()
 	widget:ClearAllChildren()
 	widget.Enabled = not widget.Enabled

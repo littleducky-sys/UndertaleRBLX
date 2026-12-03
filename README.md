@@ -1,16 +1,13 @@
 # UndertaleRBLX, A super-tool for creating UNDERTALE on ROBLOX
 
-## THIS IS A UNCOMPLETED PROJECT at this time
-
 This super-tool supports up to 1 undertale Roblox types of games those being **"UTMM Games"**, however this tool plans on supporting far more in the future.
 
 Create Undertale Roblox Games.
 
 ## How to download?
 
-Go to Releases > then pick the newest release (release order works like 1.01-1.02-1.03) and click on the .rbxl file and it should start downloading.
-
-To build the plugin please read [BUILD](/BUILD.md).
+At this time, you cannot download this plugin.
+so to use it you need to [BUILD](./BUILD.md) the plugin.
 
 ## Questions | Answers
 
@@ -32,4 +29,5 @@ Simply report the bug with enough context to the Issues, and we will help you.
 Go to the Pull requests tab, then create a pull request with the following code you want to add and we will review it.
 
 ---
-All credits can found in the [CREDITS](/CREDITS.md) list.
+
+All credits can found in the [CREDITS](./CREDITS.md) list.
