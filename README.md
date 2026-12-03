@@ -30,4 +30,4 @@ Go to the Pull requests tab, then create a pull request with the following code 
 
 ---
 
-All credits can found in the [CREDITS](./CREDITS.md) list.
+All credits can found in the [CREDITS](./AUTHORS.md) list.
