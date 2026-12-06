@@ -9,3 +9,7 @@ The plugin will not let you have more then one "game type" already set, if your 
 ## Error Code -i1
 
 your device wasn't able to reach the COMMIT servers, this may be due to laggy internet, no internet, or api.github.com is blocked on your router, or github is down.
+
+## Error Code -i2
+
+The files you sent were over 100MB in size or you selected the items wrong (it should be all files and folders in the folder you downloaded not just the folder) or you didn't upload any files at all.

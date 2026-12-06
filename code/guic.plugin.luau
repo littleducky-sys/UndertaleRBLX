@@ -3,7 +3,7 @@ local toolbar = plugin:CreateToolbar("Undertale")
 local pluginButton = toolbar:CreateButton(
 	"UndertaleRBLX",
 	"A super-tool of Undertale on roblox.",
-	"rbxasset://textures/Icon_Stream_Off@2x.png",
+	"rbxassetid://101093887336719", -- Red soul image uploaded by @axell4578 on roblox.
 	"UndertaleRBLX"
 )
 local widget = plugin:CreateDockWidgetPluginGuiAsync("UndertaleRBLX", DockWidgetPluginGuiInfo.new())
