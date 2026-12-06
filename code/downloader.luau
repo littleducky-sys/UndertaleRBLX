@@ -62,10 +62,10 @@ local function fetchGitHubFolder(path, parentInstance)
 	end
 end
 
-return function(pathName: string)
+return function(pathName: string, customPath: Folder?)
 	local rootFolder = Instance.new("Folder")
 	rootFolder.Name = pathName
-	rootFolder.Parent = ServerStorage:FindFirstChild("UndertaleRBLX")
+	rootFolder.Parent = customPath or ServerStorage:FindFirstChild("UndertaleRBLX")
 
 	fetchGitHubFolder(pathName, rootFolder)
 end

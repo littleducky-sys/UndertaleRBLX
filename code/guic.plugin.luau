@@ -1,5 +1,7 @@
 local ServerStorage = game:GetService("ServerStorage")
 local toolbar = plugin:CreateToolbar("Undertale")
+local HttpService = game:GetService("HttpService")
+local DataStoreService = game:GetService("DataStoreService")
 local pluginButton = toolbar:CreateButton(
 	"UndertaleRBLX",
 	"A super-tool of Undertale on roblox.",
@@ -7,8 +9,19 @@ local pluginButton = toolbar:CreateButton(
 	"UndertaleRBLX"
 )
 local widget = plugin:CreateDockWidgetPluginGuiAsync("UndertaleRBLX", DockWidgetPluginGuiInfo.new())
+widget.Enabled = false
 
 pluginButton.Click:Connect(function()
+	assert(HttpService.HttpEnabled, "Turn on HTTP Requests in your Game Settings.")
+
+	local success = pcall(function()
+		return DataStoreService:GetDataStore("TS-400"):GetAsync("TestKey")
+	end)
+
+	if not success then
+		warn("Turn on API Access in your Game Settings.")
+		return
+	end
 	widget:ClearAllChildren()
 	widget.Enabled = not widget.Enabled
 	if widget.Enabled then
@@ -30,6 +43,10 @@ pluginButton.Click:Connect(function()
 			folder:FindFirstChild("pluginlink").Value = widget
 		end
 		folder:SetAttribute("commithash", folder:GetAttribute("commithash") or "")
-		require("./installtools")()
+		if folder:GetAttribute("commithash") == "" then
+			require("./installtools")()
+		else
+			require("./mainmenu")()
+		end
 	end
 end)
