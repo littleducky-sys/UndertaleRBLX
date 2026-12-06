@@ -63,7 +63,6 @@ return function()
 		end
 		widget.Enabled = false
 		require("./downloader")("tools")
-		require("./downloader")("custom-tools")
 		require("./downloader")("UTShared", ReplicatedStorage)
 		require("./downloader")("packages")
 		undertaleRBLXF:SetAttribute("commithash", fetchNewestCommit().sha)

@@ -41,11 +41,9 @@ return function()
 		end
 		if fetchNewestCommit().sha ~= undertaleRBLXF:GetAttribute("commithash") then
 			undertaleRBLXF:FindFirstChild("tools"):Destroy()
-			undertaleRBLXF:FindFirstChild("custom-tools"):Destroy()
 			ReplicatedStorage:FindFirstChild("UTShared"):Destroy()
 			undertaleRBLXF:FindFirstChild("packages"):Destroy()
 			require("./downloader")("tools")
-			require("./downloader")("custom-tools")
 			require("./downloader")("UTShared", ReplicatedStorage)
 			require("./downloader")("packages")
 			undertaleRBLXF:SetAttribute("commithash", fetchNewestCommit().sha)
