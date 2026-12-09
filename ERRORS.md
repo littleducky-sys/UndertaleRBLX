@@ -13,3 +13,27 @@ your device wasn't able to reach the COMMIT servers, this may be due to laggy in
 ## Error Code -i2
 
 The files you sent were over 100MB in size or you selected the items wrong (it should be all files and folders in the folder you downloaded not just the folder) or you didn't upload any files at all.
+
+## Error Code RS1
+
+The template you send in must be a table.
+
+## Error Code RS2
+
+Once you use the:
+
+```lua
+module:createData() 
+```
+
+method once, it will lock it's self to prevent possible coding mistakes, as this function should only be used one time, to create your data.
+
+## Error Code D1
+
+This error means you have never ran the:
+
+```lua
+module:createData() 
+```
+
+method before, to fix this, call that function in a server script with the data you would like the user to have.

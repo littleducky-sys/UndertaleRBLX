@@ -4,20 +4,13 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Packages = ReplicatedStorage.packages
 local DataServiceTyped = require(Packages.DataServiceTyped)
-
-local template = {
-    UTMMKit = {
-        LOVE = 0,
-        Gold = 0,
-        XP = 0,
-        Resets = 0,
-        TrueResets = 0,
-        WeaponUsed = "",
-        ArmorUsed = "",
-        SoulUsed = "",
-    },
+local UndertaleRBLXSDK = require("./UndertaleRBLXSDK")
+local ServerStorage = game:GetService("ServerStorage")
+local gameType = ServerStorage:GetAttribute("mount")
+local readyTemplate = {
+	[gameType] = UndertaleRBLXSDK.template,
 }
 
 return DataServiceTyped({
-	template = template,
+	template = readyTemplate,
 })
