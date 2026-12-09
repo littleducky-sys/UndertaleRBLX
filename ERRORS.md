@@ -12,7 +12,7 @@ your device wasn't able to reach the COMMIT servers, this may be due to laggy in
 
 ## Error Code -i2
 
-The files you sent were over 100MB in size or you selected the items wrong (it should be all files and folders in the folder you downloaded not just the folder) or you didn't upload any files at all.
+The files you sent were over 100MB in size or you selected the wrong zip folder or you didn't upload any folder at all.
 
 ## Error Code RS1
 

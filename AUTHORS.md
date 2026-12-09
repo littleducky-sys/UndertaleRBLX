@@ -15,6 +15,9 @@ Profilestore by loleris:
 Signal by sleitnick:
 [LICENSE](./packages/Signal/LICENSE)
 
+zzlib by Neura Studios
+[LICENSE](https://www.wtfpl.net/about/)
+
 ---
 
 UNDERTALE created by Toby fox, and his helpers.
