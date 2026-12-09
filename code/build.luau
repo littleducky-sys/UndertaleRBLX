@@ -9,20 +9,27 @@ return function()
 	buildScript.Name = "buildScript"
 	buildScript.Source = "-- Script auto created by UndertaleRBLX \n"
 		.. [[
+    local ServerStorage = game.ServerStorage
     local ReplicatedStorage = game.ReplicatedStorage
+    local UndertaleF = ServerStorage:FindFirstChild("UndertaleRBLX")
     local StarterPlayerScripts = game.StarterPlayer.StarterPlayerScripts
-    local tools = ReplicatedStorage:WaitForChild("tools")
-    local folder = tools:WaitForChild(ReplicatedStorage:WaitForChild("utpluginmount").Value)
+    local tools = UndertaleF:WaitForChild("tools")
+    local folder = tools:WaitForChild(UndertaleF:GetAttribute("mount"))
 
     local ModuleFolder = Instance.new("Folder")
     ModuleFolder.Name = "Modules"
     ModuleFolder.Parent = ReplicatedStorage
-    for _, script in folder:FindFirstChild("shared"):GetChildren() do
+    local function index(f)
+        for _, script in f:FindFirstChild("shared"):GetChildren() do
         script.Parent = ModuleFolder
     end
-
-    for _, script in folder:FindFirstChild("client"):GetChildren() do
-        script.Parent = StarterPlayerScripts
+    for _, script2 in f:FindFirstChild("client"):GetChildren() do
+        script2.Parent = StarterPlayerScripts
     end
+    end
+    print("Building Core")
+    index(folder:WaitForChild("Core"))
+    print("Building Extras")
+    index(folder:WaitForChild("Extras"))
     ]]
 end
