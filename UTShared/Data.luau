@@ -1,12 +1,12 @@
 --Data.luau, a controller for DataStoreData using DataServiceTyped by leifstout
 
-local ReplicatedStorage = game:GetService("ReplicatedStorage")
-
-local Packages = ReplicatedStorage.packages
-local DataServiceTyped = require(Packages.DataServiceTyped)
-local UndertaleRBLXSDK = require("./UndertaleRBLXSDK")
 local ServerStorage = game:GetService("ServerStorage")
-local gameType = ServerStorage:GetAttribute("mount")
+local undertaleRBLXF = ServerStorage:WaitForChild("UndertaleRBLX")
+
+local Packages = undertaleRBLXF.packages
+local DataServiceTyped = require(Packages.DataServiceTyped.init)
+local UndertaleRBLXSDK = require("./UndertaleRBLXSDK")
+local gameType = undertaleRBLXF:GetAttribute("mount")
 local readyTemplate = {
 	[gameType] = UndertaleRBLXSDK.template,
 }

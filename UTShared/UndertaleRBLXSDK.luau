@@ -33,6 +33,7 @@ This function creates a data template, the following below is an example of how 
 ]]
 function module:createData(template: {})
 	if not RunService:IsServer() then
+		warn("Server only function.")
 		return
 	end
 

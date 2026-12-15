@@ -10,7 +10,7 @@ local Value = require(script.Parent.Value)
 local DataServiceUtils = require(script.Parent.DataServiceUtils)
 local Signal = require(Packages.Signal.init)
 local Networker = require(Packages.Networker.init)
-local ProfileStore = if RunService:IsServer() then require(Packages.ProfileStore) else nil :: any
+local ProfileStore = if RunService:IsServer() then require(Packages.ProfileStore.init) else nil :: any
 
 local DATA_PREFIX = "PLAYER_"
 local DEFAULT_PROFILE_STORE_INDEX = "Default"

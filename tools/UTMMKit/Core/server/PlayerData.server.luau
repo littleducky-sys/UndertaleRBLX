@@ -3,10 +3,8 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Data = require(ReplicatedStorage:WaitForChild("UTShared").Data).server
 
-Data.Service:init()
-
-Data.Service.onPlayerInit = function(player)
-	print("Loaded profile for", player.Name)
+Data.Service.onPlayerInit = function()
+	print("Loaded profile")
 end
 
 Players.PlayerAdded:Connect(function(player)

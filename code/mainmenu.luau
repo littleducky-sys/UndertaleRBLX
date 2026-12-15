@@ -1,6 +1,5 @@
-local fetchNewestCommit = require("./fetchNewestCommit")
 local ServerStorage = game:GetService("ServerStorage")
-local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local pluginfunctions = require(script.Parent.pluginfunctions)
 
 return function()
 	local undertaleRBLXF = ServerStorage:FindFirstChild("UndertaleRBLX")
@@ -26,32 +25,29 @@ return function()
 	scrollingFrame.Parent = frame
 	local uiListLayout = Instance.new("UIListLayout")
 	uiListLayout.Parent = scrollingFrame
+	local updateToolsLocally = Instance.new("TextButton")
+	updateToolsLocally.Size = UDim2.fromScale(1, 0.2)
+	updateToolsLocally.Text = "Update Tools (locally)"
+	updateToolsLocally.TextScaled = true
+	updateToolsLocally.Parent = scrollingFrame
+	updateToolsLocally.Font = Enum.Font.Arcade
+	updateToolsLocally.TextColor3 = Color3.fromRGB(255, 255, 255)
+	updateToolsLocally.BackgroundTransparency = 1
+	updateToolsLocally.MouseButton1Click:Connect(function()
+		local info = pluginfunctions:fetchTools("Local")
+		updateToolsLocally.Text = info
+	end)
 	local updateTools = Instance.new("TextButton")
 	updateTools.Size = UDim2.fromScale(1, 0.2)
-	updateTools.Text = "Update Tools"
+	updateTools.Text = "Update Tools (remotely)"
 	updateTools.TextScaled = true
 	updateTools.Parent = scrollingFrame
 	updateTools.Font = Enum.Font.Arcade
 	updateTools.TextColor3 = Color3.fromRGB(255, 255, 255)
 	updateTools.BackgroundTransparency = 1
 	updateTools.MouseButton1Click:Connect(function()
-		if fetchNewestCommit() == nil then
-			warn("Error Code -i1, see ERRORS.md in github repo.")
-			return
-		end
-		if fetchNewestCommit().sha ~= undertaleRBLXF:GetAttribute("commithash") then
-			undertaleRBLXF:FindFirstChild("tools"):Destroy()
-			ReplicatedStorage:FindFirstChild("UTShared"):Destroy()
-			undertaleRBLXF:FindFirstChild("packages"):Destroy()
-			require("./downloader")("tools")
-			require("./downloader")("UTShared", ReplicatedStorage)
-			require("./downloader")("packages")
-			undertaleRBLXF:SetAttribute("commithash", fetchNewestCommit().sha)
-			updateTools.Text = "Updated Tools to " .. tostring(fetchNewestCommit().sha) .. " version."
-		else
-			updateTools.Text = "Your tools are already updated to the newest version."
-			return
-		end
+		local info = pluginfunctions:fetchTools("Remote")
+		updateTools.Text = info
 	end)
 	local openTools = Instance.new("TextButton")
 	openTools.Size = UDim2.fromScale(1, 0.2)
