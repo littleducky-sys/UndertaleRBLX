@@ -6,5 +6,3 @@ local client = Instance.new("ScreenGui")
 client.Parent = PlayerGui
 client.ScreenInsets = Enum.ScreenInsets.DeviceSafeInsets
 client.Name = "Client"
-
-require(Modules.PlayerList)()

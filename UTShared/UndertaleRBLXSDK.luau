@@ -1,3 +1,5 @@
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local Modules = ReplicatedStorage:WaitForChild("Modules")
 local RunService = game:GetService("RunService")
 local ServerStorage = game:GetService("ServerStorage")
 local undertaleRBLXF = ServerStorage:WaitForChild("UndertaleRBLX")
@@ -64,7 +66,9 @@ the following below is an example of how to use this:
   module:linkBattle(game.Workspace.MyBattlePad, "MySuperBoss")
   ```
 ]]
-function module:linkBattle(linkedObject: BasePart, battleName: string) end
+function module:linkBattle(linkedObject: BasePart, battleName: string)
+	require(Modules.BattlePad)(linkedObject, battleName)
+end
 
 --[[
 this function, as told by it's name creates a ready to play battle
@@ -140,6 +144,18 @@ function module:setData(objectName: string, player: Player, updatedValue)
 	end
 
 	self.modules.dataServer[player][gameType][objectName](updatedValue)
+end
+
+--[[
+This function resets player data for a certain player, server only, can be helpful for GDPR.
+]]
+function module:resetData(player: Player)
+	if RunService:IsClient() then
+		warn("Server only function.")
+		return
+	end
+
+	self.modules.dataServer.Service:resetData(player)
 end
 
 --[[
