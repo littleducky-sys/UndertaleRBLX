@@ -7,6 +7,7 @@ local gameType = undertaleRBLXF:GetAttribute("mount")
 local module = {}
 module.__index = module
 module.template = nil
+module.createdBosses = {}
 
 function module.new()
 	local self = setmetatable({}, module)
@@ -74,7 +75,7 @@ end
 this function, as told by it's name creates a ready to play battle
 the following below is an example of how to use this:
    ```lua
-   module:createBattle("MySuperCoolBattleMap", {
+   module:createBattle(game.Workspace.MySuperCoolBattle, {
    BossName = "MySuperBoss",
    Rewards = {
    Weapons = {
@@ -94,7 +95,10 @@ the following below is an example of how to use this:
    })
    ```
 ]]
-function module:createBattle(battleMap: string, bossData: {}) end
+function module:createBattle(battleMap: Folder, bossData: {})
+	module.createdBosses[battleMap] = bossData
+	print(module.createdBosses)
+ end
 
 --[[
 Fetches data from the player.
