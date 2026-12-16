@@ -1,10 +1,17 @@
 local RunService = game:GetService("RunService")
+local ServerStorage = game:GetService("ServerStorage")
+local undertaleRBLXF = ServerStorage:WaitForChild("UndertaleRBLX")
+local gameType = undertaleRBLXF:GetAttribute("mount")
 local module = {}
 module.__index = module
 module.template = nil
 
 function module.new()
 	local self = setmetatable({}, module)
+	self.modules = {
+		dataClient = require("./Data").client,
+		dataServer = require("./Data").server,
+	}
 	return self
 end
 
@@ -57,8 +64,7 @@ the following below is an example of how to use this:
   module:linkBattle(game.Workspace.MyBattlePad, "MySuperBoss")
   ```
 ]]
-function module:linkBattle(linkedObject: BasePart, battleName: string)
-end
+function module:linkBattle(linkedObject: BasePart, battleName: string) end
 
 --[[
 this function, as told by it's name creates a ready to play battle
@@ -84,15 +90,42 @@ the following below is an example of how to use this:
    })
    ```
 ]]
-function module:createBattle(battleMap: string, bossData: {})
-	
-end
+function module:createBattle(battleMap: string, bossData: {}) end
 
-function module:getData(name: string)
-	if module.template ~= nil then
-		warn("Error Code RS2, see ERRORS.md in github repo.")
+--[[
+Fetches data from the player.
+
+Examples of how to use this function:
+
+On the server:
+
+```lua
+
+module:getData("Gold", Player)
+
+```
+
+On the client:
+
+```lua
+
+module:getData("Gold")
+
+```
+
+
+]]
+function module:getData(objectName: string, player: Player?)
+	if module.template == nil then
+		warn("Error Code D1, see ERRORS.md in github repo.")
 		return
 	end
+
+	if RunService:IsClient() then
+		return self.modules.dataClient[gameType][objectName]()
+	end
+
+	return self.modules.dataServer[player][gameType][objectName]()
 end
 
 return module
