@@ -94,6 +94,7 @@ function module:createBattle(battleMap: string, bossData: {}) end
 
 --[[
 Fetches data from the player.
+The Player argument is only needed on the server.
 
 Examples of how to use this function:
 
@@ -126,6 +127,31 @@ function module:getData(objectName: string, player: Player?)
 	end
 
 	return self.modules.dataServer[player][gameType][objectName]()
+end
+
+
+--[[
+This function edits player data, however to make it more safe this can only be used on the server.
+]]
+function module:setData(objectName: string, player: Player, updatedValue)
+	if RunService:IsClient() then
+		warn("Server only function.")
+		return
+	end
+
+	self.modules.dataServer[player][gameType][objectName](updatedValue)
+end
+
+--[[
+This function waits for the player data, this function can be helpful if you load your data in a weird way.
+]]
+function module:waitForData(player: Player)
+	if RunService:IsClient() then
+		warn("This function is not required on the client.")
+		return
+	end
+
+	self.modules.dataServer.Service:waitForData(player)
 end
 
 return module
