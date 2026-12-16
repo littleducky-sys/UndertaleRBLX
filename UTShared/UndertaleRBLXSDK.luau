@@ -50,6 +50,44 @@ function module:createData(template: {})
 	module.template = template
 end
 
+--[[
+this function connects a battle start to something (example: a player moving into a part that starts a battle.)
+the following below is an example of how to use this:
+  ```lua
+  module:linkBattle(game.Workspace.MyBattlePad, "MySuperBoss")
+  ```
+]]
+function module:linkBattle(linkedObject: BasePart, battleName: string)
+end
+
+--[[
+this function, as told by it's name creates a ready to play battle
+the following below is an example of how to use this:
+   ```lua
+   module:createBattle("MySuperCoolBattleMap", {
+   BossName = "MySuperBoss",
+   Rewards = {
+   Weapons = {
+   ["Weapon 2"] = true
+   }
+   Gold = 500,
+   XP = 25,
+   Armors = {
+   ["FreeArmor"] = false
+   }
+   }
+   Requirements = {
+   LOVE = 1,
+   Resets = 0,
+   TrueResets = 0,
+   }
+   })
+   ```
+]]
+function module:createBattle(battleMap: string, bossData: {})
+	
+end
+
 function module:getData(name: string)
 	if module.template ~= nil then
 		warn("Error Code RS2, see ERRORS.md in github repo.")
